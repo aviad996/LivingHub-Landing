@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LivingHub Capital | Acquisition Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a1628;
+            --accent: #c9a84c;
+            --accent-light: #e8d5a0;
+            --white: #ffffff;
+            --gray-light: #f7f8fa;
+            --gray: #6b7280;
+            --text: #1f2937;
+            --green: #10b981;
+            --gradient: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0a1628 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(10,22,40,0.6) 0%, rgba(10,22,40,0.85) 100%),
+                url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80') center/cover no-repeat;
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.12); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 28px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            border-radius: 2px;
+        }
+
+        .hero h1 {
+            font-weight: 900;
+            font-size: clamp(40px, 7vw, 76px);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: clamp(22px, 3.5vw, 36px);
+            margin-top: 8px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto 48px;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat { text-align: center; }
+
+        .hero-stat-number {
+            font-size: 44px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.65);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(12px); }
+        }
+
+        /* ─── SECTIONS ─── */
+        section { padding: 100px 24px; }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 17px;
+            color: var(--gray);
+            max-width: 650px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        /* ─── VISION ─── */
+        .vision {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .vision .section-title { color: var(--white); }
+        .vision .section-desc { color: rgba(255,255,255,0.75); margin: 0 auto 56px; }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .vision-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 12px;
+            padding: 36px 24px;
+            transition: all 0.3s;
+        }
+
+        .vision-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .vision-icon {
+            width: 52px;
+            height: 52px;
+            background: rgba(201,168,76,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 26px;
+        }
+
+        .vision-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent-light);
+        }
+
+        .vision-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        /* ─── CRITERIA ─── */
+        .criteria { background: var(--gray-light); }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .criteria-card {
+            background: var(--white);
+            border-radius: 14px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .criteria-card:hover {
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+        }
+
+        .criteria-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .criteria-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .criteria-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .criteria-highlight {
+            display: inline-block;
+            background: rgba(201,168,76,0.12);
+            color: var(--accent);
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* ─── TEAM ─── */
+        .team { background: var(--gray-light); }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 36px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .team-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+            transform: translateY(-3px);
+        }
+
+        .team-avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--gradient);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .team-name {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .team-role {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        /* ─── LOOKING FOR ─── */
+        .looking-for {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .looking-for .section-title { color: var(--white); }
+
+        .looking-for-items {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .looking-for-item {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 10px;
+            padding: 16px 24px;
+            font-size: 15px;
+            color: rgba(255,255,255,0.85);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .looking-for-item .check {
+            color: var(--accent);
+            font-size: 18px;
+        }
+
+        /* ─── CTA ─── */
+        .cta {
+            text-align: center;
+            padding: 80px 24px;
+            background: var(--white);
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            font-size: 17px;
+            color: var(--gray);
+            margin-bottom: 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .cta-button.primary {
+            background: var(--primary);
+            color: var(--accent);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button.primary:hover {
+            background: transparent;
+            color: var(--primary);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--primary);
+            color: var(--accent);
+        }
+
+        .cta-note {
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--primary);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .team-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 24px; }
+            section { padding: 64px 20px; }
+            .criteria-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Acquisition Profile 2026</div>
+            <h1>
+                LivingHub Capital
+                <span>Live-Work Communities & Adaptive Reuse</span>
+            </h1>
+            <p class="hero-subtitle">
+                Developing hybrid communities that combine living, working, fitness, and wellness — all in one place.
+                Specializing in multifamily value-add and office-to-residential conversions in South Florida.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">~200</div>
+                    <div class="hero-stat-label">Units</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">B/C</div>
+                    <div class="hero-stat-label">Class</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">~500</div>
+                    <div class="hero-stat-label">Avg Sq Ft</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- VISION -->
+    <section class="vision">
+        <div class="container">
+            <div class="section-label">Our Vision</div>
+            <h2 class="section-title">All in One Place — Living, Working, Health & Fitness</h2>
+            <p class="section-desc">
+                Hybrid communities that centralize everyday life: residential units, co-working spaces, fitness facilities, and wellness amenities.
+                Significant value-add on existing properties while maximizing tax incentives and urban development programs.
+            </p>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <div class="vision-icon">🏠</div>
+                    <h3>Residential</h3>
+                    <p>Quality housing units in various sizes, designed for young professionals and small families</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">💼</div>
+                    <h3>Workspaces</h3>
+                    <p>Co-working spaces and small offices for rent — employment within the community</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🏋️</div>
+                    <h3>Fitness & Wellness</h3>
+                    <p>Fitness centers, class studios, and wellness facilities for residents</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🔄</div>
+                    <h3>Adaptive Reuse</h3>
+                    <p>Converting office buildings to residential — leveraging incentives and creating significant value</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACQUISITION CRITERIA -->
+    <section class="criteria">
+        <div class="container">
+            <div class="section-label">Acquisition Criteria</div>
+            <h2 class="section-title">What We're Looking For</h2>
+            <p class="section-desc">
+                We focus on Value-Add and Repositioning deals in South Florida, with emphasis on tax incentives and urban development programs.
+            </p>
+
+            <div class="criteria-grid">
+                <div class="criteria-card">
+                    <div class="criteria-icon">📍</div>
+                    <div>
+                        <h4>Geographic Area</h4>
+                        <p>South Florida</p>
+                        <span class="criteria-highlight">Miami-Dade · Broward · Palm Beach</span>
+                    </div>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">🏢</div>
+                    <div>
+                        <h4>Property Type</h4>
+                        <p>Multifamily (Class B/C) or office buildings suitable for residential conversion</p>
+                        <span class="criteria-highlight">Multi-Family · Office Conversion</span>
+                    </div>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">📐</div>
+                    <div>
+                        <h4>Project & Unit Size</h4>
+                        <p>Approximately 200 residential units, ~500 Sq Ft per unit</p>
+                        <span class="criteria-highlight">~200 Units · ~500 Sq Ft</span>
+                    </div>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">💲</div>
+                    <div>
+                        <h4>Tax & Development Incentives</h4>
+                        <p>Opportunity Zones, regional development grants, Tax Increment Financing</p>
+                        <span class="criteria-highlight">OZ · TIF · Grants</span>
+                    </div>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">🏗️</div>
+                    <div>
+                        <h4>Community Floors</h4>
+                        <p>A dedicated floor for a premium, spacious co-working space, and an additional floor for a gym and open kitchen</p>
+                        <span class="criteria-highlight">Co-Working · Gym · Open Kitchen</span>
+                    </div>
+                </div>
+                <div class="criteria-card">
+                    <div class="criteria-icon">🔧</div>
+                    <div>
+                        <h4>Strategy</h4>
+                        <p>Heavy Value-Add and repositioning / conversions</p>
+                        <span class="criteria-highlight">Heavy Value-Add</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- TEAM -->
+    <section class="team">
+        <div class="container">
+            <div class="section-label">Acquisition Team</div>
+            <h2 class="section-title">Who We Are</h2>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">EA</div>
+                    <div class="team-name">Eliyahu Avidan</div>
+                    <div class="team-role">Co-Founder · Investor & Property Manager</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">AB</div>
+                    <div class="team-name">Avraham Binyamin</div>
+                    <div class="team-role">Co-Founder · Legal & Security Professional</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOOKING FOR -->
+    <section class="looking-for">
+        <h2 class="section-title">What We'd Love to Receive</h2>
+        <div class="looking-for-items">
+            <div class="looking-for-item">
+                <span class="check">&#10003;</span>
+                Floor Plans for Office Buildings
+            </div>
+            <div class="looking-for-item">
+                <span class="check">&#10003;</span>
+                OM / Offering Memorandum
+            </div>
+            <div class="looking-for-item">
+                <span class="check">&#10003;</span>
+                Rent Roll for Residential Properties
+            </div>
+            <div class="looking-for-item">
+                <span class="check">&#10003;</span>
+                Off-Market Deals
+            </div>
+            <div class="looking-for-item">
+                <span class="check">&#10003;</span>
+                Any other property information
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>Have a Deal? Let's Talk</h2>
+        <p>We'll get back to you within 24 hours with an initial response</p>
+        <div class="cta-buttons">
+            <a href="mailto:deals@livinghub.com" class="cta-button primary">
+                &#9993; Send Us a Deal
+            </a>
+            <a href="tel:+1234567890" class="cta-button secondary">
+                &#9742; Call Us
+            </a>
+        </div>
+        <p class="cta-note">We welcome basic floor plans for office buildings, or OM/Rent Roll for residential properties</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>LivingHub Capital &copy; 2026 &middot; All Rights Reserved</p>
+    </footer>
+
+    <!-- Animations -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.vision-card, .criteria-card, .why-card, .team-card, .looking-for-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

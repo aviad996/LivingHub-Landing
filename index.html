@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LivingHub | Where Innovation Finds Its Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a1628;
+            --accent: #c9a84c;
+            --accent-light: #e8d5a0;
+            --white: #ffffff;
+            --gray-light: #f5f5f5;
+            --gray: #8a8a8a;
+            --text: #2c2c2c;
+            --gradient: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0a1628 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(10,22,40,0.55) 0%, rgba(10,22,40,0.75) 100%),
+                url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1920&q=80') center/cover no-repeat;
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            from { transform: scale(1.05); }
+            to { transform: scale(1.12); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 40px 24px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 28px;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            border-radius: 2px;
+        }
+
+        .hero h1 {
+            font-family: 'Heebo', sans-serif;
+            font-weight: 900;
+            font-size: clamp(42px, 7vw, 80px);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(18px, 3vw, 28px);
+            color: var(--accent-light);
+            font-style: italic;
+            margin-bottom: 12px;
+            direction: ltr;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        /* ─── SCROLL INDICATOR ─── */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(12px); }
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 100px 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 4px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 17px;
+            color: var(--gray);
+            max-width: 650px;
+            line-height: 1.8;
+            margin-bottom: 48px;
+        }
+
+        /* ─── VISION ─── */
+        .vision {
+            background: var(--gradient);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .vision .section-title {
+            color: var(--white);
+        }
+
+        .vision .section-desc {
+            color: rgba(255,255,255,0.75);
+            margin: 0 auto 56px;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+
+        .vision-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 12px;
+            padding: 40px 28px;
+            transition: all 0.3s;
+        }
+
+        .vision-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .vision-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(201,168,76,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 28px;
+        }
+
+        .vision-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--accent-light);
+        }
+
+        .vision-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        /* ─── PROJECT ─── */
+        .project {
+            background: var(--gray-light);
+        }
+
+        .project-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .project-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            display: block;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .project-image-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .project-detail {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .project-detail-icon {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .project-detail h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .project-detail p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ─── UNIT MIX ─── */
+        .unit-mix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .unit-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        .unit-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .unit-card-type {
+            font-size: 14px;
+            color: var(--gray);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .unit-card-name {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .unit-card-size {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* ─── FOUNDERS ─── */
+        .founders-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .founder-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .founder-card:hover {
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+            transform: translateY(-4px);
+        }
+
+        .founder-avatar {
+            width: 72px;
+            height: 72px;
+            background: var(--gradient);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .founder-name {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .founder-role {
+            font-size: 14px;
+            color: var(--accent);
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .founder-bio {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .founder-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .founder-tag {
+            padding: 4px 14px;
+            background: rgba(201,168,76,0.1);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* ─── CTA ─── */
+        .cta {
+            background: var(--gradient);
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .cta h2 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 900;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .cta p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 36px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 16px 48px;
+            background: var(--accent);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border: 2px solid var(--accent);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--primary);
+            padding: 32px 24px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ─── FLOOR PLAN ─── */
+        .floor-plan {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 48px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .floor-plan h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .floors {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .floor {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .floor:hover {
+            background: rgba(201,168,76,0.05);
+        }
+
+        .floor-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .floor-number.ground {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .floor-bar {
+            flex: 1;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .floor-bar.residential {
+            background: rgba(10,22,40,0.06);
+            color: var(--primary);
+        }
+
+        .floor-bar.shared {
+            background: linear-gradient(90deg, rgba(201,168,76,0.15), rgba(201,168,76,0.05));
+            color: var(--accent);
+            border: 1px solid rgba(201,168,76,0.3);
+        }
+
+        .floor-units {
+            font-size: 13px;
+            color: var(--gray);
+            margin-right: auto;
+            margin-left: 8px;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .project-layout {
+                grid-template-columns: 1fr;
+            }
+            .founders-grid {
+                grid-template-columns: 1fr;
+            }
+            .unit-mix {
+                grid-template-columns: 1fr;
+            }
+            .hero-stats {
+                gap: 24px;
+            }
+            section {
+                padding: 64px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ═══ HERO ═══ -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">פרויקט דגל 2026</div>
+            <h1>
+                LivingHub
+                <span>מתחם מגורים, עבודה ופנאי</span>
+            </h1>
+            <div class="hero-tagline">"Where Innovation Finds Its Home"</div>
+            <p class="hero-subtitle">
+                מתחם ייחודי המשלב מגורים איכותיים, חללי עבודה מאובזרים ושירותי פנאי — הכל תחת קורת גג אחת, במחיר נגיש
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">200</div>
+                    <div class="hero-stat-label">יחידות דיור</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">5</div>
+                    <div class="hero-stat-label">קומות</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">3</div>
+                    <div class="hero-stat-label">סוגי דירות</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ═══ VISION ═══ -->
+    <section class="vision">
+        <div class="container">
+            <div class="section-label">החזון</div>
+            <h2 class="section-title">הכל במקום אחד — חיים, עבודה, פנאי</h2>
+            <p class="section-desc">
+                מתחם מגורים חדשני שמעניק לדיירים חוויית חיים שלמה. מיועד לבעלי מקצועות חופשיים, יזמי הייטק ואנשי קריירה שמחפשים איכות חיים במחיר הוגן — ללא פשרות.
+            </p>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <div class="vision-icon">🏠</div>
+                    <h3>מגורים איכותיים</h3>
+                    <p>200 יחידות דיור מעוצבות — סטודיו, חדר אחד ושני חדרים. גימור גבוה ותכנון מושלם</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">💼</div>
+                    <h3>חללי עבודה מאובזרים</h3>
+                    <p>קומה שלמה של חללי Co-Working עם אינטרנט מהיר, חדרי ישיבות, ועמדות עבודה פרטיות</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🏋️</div>
+                    <h3>חדר כושר מפואר</h3>
+                    <p>מרכז כושר מקצועי עם ציוד חדיש, סטודיו לשיעורים קבוצתיים ואזור אימון פונקציונלי</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon">🍳</div>
+                    <h3>מטבח קהילתי</h3>
+                    <p>מטבח גדול ופתוח לשימוש הדיירים — לאירוח, בישול משותף ואירועים קהילתיים</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ PROJECT ═══ -->
+    <section class="project">
+        <div class="container">
+            <div class="section-label">הפרויקט</div>
+            <h2 class="section-title">מבנה מגורים בן 5 קומות</h2>
+            <p class="section-desc">
+                קומת קרקע מוקדשת לחללים משותפים ושירותי פנאי, ו-4 קומות מגורים עם 200 יחידות דיור בגדלים שונים — מותאם לסגנון חיים מודרני.
+            </p>
+
+            <div class="project-layout">
+                <div class="project-image">
+                    <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?w=800&q=80"
+                         alt="Modern residential building with palm trees"
+                         onerror="this.src='data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;800&quot; height=&quot;500&quot; fill=&quot;%230a1628&quot;><rect width=&quot;800&quot; height=&quot;500&quot;/><text x=&quot;400&quot; y=&quot;250&quot; fill=&quot;%23c9a84c&quot; text-anchor=&quot;middle&quot; font-size=&quot;32&quot; font-family=&quot;sans-serif&quot;>LivingHub</text></svg>'">
+                    <div class="project-image-badge">5 קומות · 200 יחידות</div>
+                </div>
+                <div class="project-details">
+                    <div class="project-detail">
+                        <div class="project-detail-icon">🏗️</div>
+                        <div>
+                            <h4>קומת קרקע — חללים משותפים</h4>
+                            <p>חללי עבודה משותפים, חדר כושר מפואר, מטבח קהילתי, לובי מעוצב ושירותים נוספים</p>
+                        </div>
+                    </div>
+                    <div class="project-detail">
+                        <div class="project-detail-icon">🏢</div>
+                        <div>
+                            <h4>קומות 2–5 — מגורים</h4>
+                            <p>200 יחידות דיור: סטודיו, דירת חדר אחד ודירת שני חדרים. תכנון חכם וגימור פרימיום</p>
+                        </div>
+                    </div>
+                    <div class="project-detail">
+                        <div class="project-detail-icon">💰</div>
+                        <div>
+                            <h4>מחיר נגיש וכולל</h4>
+                            <p>תמחור תחרותי הכולל גישה לכל השירותים המשותפים — ללא תוספות נסתרות</p>
+                        </div>
+                    </div>
+                    <div class="project-detail">
+                        <div class="project-detail-icon">🌴</div>
+                        <div>
+                            <h4>עיצוב מודרני</h4>
+                            <p>אדריכלות עכשווית בהשראת מיאמי, עם חזיתות זכוכית, מרפסות ונוף פתוח</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floor Plan -->
+            <div class="floor-plan">
+                <h3>תוכנית קומות</h3>
+                <div class="floors">
+                    <div class="floor">
+                        <div class="floor-number">5</div>
+                        <div class="floor-bar residential">דירות מגורים <span class="floor-units">~50 יחידות</span></div>
+                    </div>
+                    <div class="floor">
+                        <div class="floor-number">4</div>
+                        <div class="floor-bar residential">דירות מגורים <span class="floor-units">~50 יחידות</span></div>
+                    </div>
+                    <div class="floor">
+                        <div class="floor-number">3</div>
+                        <div class="floor-bar residential">דירות מגורים <span class="floor-units">~50 יחידות</span></div>
+                    </div>
+                    <div class="floor">
+                        <div class="floor-number">2</div>
+                        <div class="floor-bar residential">דירות מגורים <span class="floor-units">~50 יחידות</span></div>
+                    </div>
+                    <div class="floor">
+                        <div class="floor-number ground">1</div>
+                        <div class="floor-bar shared">חללי עבודה · חדר כושר · מטבח · לובי · שירותים</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unit Mix -->
+            <div class="unit-mix">
+                <div class="unit-card">
+                    <div class="unit-card-type">סוג A</div>
+                    <div class="unit-card-name">סטודיו</div>
+                    <div class="unit-card-size">חלל פתוח + מקלחת</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-card-type">סוג B</div>
+                    <div class="unit-card-name">חדר אחד</div>
+                    <div class="unit-card-size">סלון + חדר שינה</div>
+                </div>
+                <div class="unit-card">
+                    <div class="unit-card-type">סוג C</div>
+                    <div class="unit-card-name">שני חדרים</div>
+                    <div class="unit-card-size">סלון + 2 חדרי שינה</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ FOUNDERS ═══ -->
+    <section>
+        <div class="container">
+            <div class="section-label">היזמים</div>
+            <h2 class="section-title">צוות ההובלה</h2>
+            <p class="section-desc">שילוב ייחודי של ניסיון משפטי, ביטחוני ועסקי לצד מומחיות בנדל"ן ובניהול נכסים בשוק האמריקאי</p>
+
+            <div class="founders-grid">
+                <div class="founder-card">
+                    <div class="founder-avatar">א.ב</div>
+                    <div class="founder-name">אברהם בנימין</div>
+                    <div class="founder-role">שותף מייסד · משפטן ואיש ביטחון</div>
+                    <div class="founder-bio">
+                        עורך דין במקצועו, שימש כעוזר אישי לראש עיריית אשדוד לשעבר, צבי צילקר, בכל תחומי הנדל"ן.
+                        מפקד ביחידה ללוחמה בטרור המטכ"לית של צה"ל. משקיע פעיל ב-Diesel Founding.
+                    </div>
+                    <div class="founder-tags">
+                        <span class="founder-tag">עו"ד</span>
+                        <span class="founder-tag">נדל"ן</span>
+                        <span class="founder-tag">ביטחון</span>
+                        <span class="founder-tag">השקעות</span>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <div class="founder-avatar">א.א</div>
+                    <div class="founder-name">אליהו אבידן</div>
+                    <div class="founder-role">שותף מייסד · משקיע ומנהל נכסים</div>
+                    <div class="founder-bio">
+                        משקיע בנדל"ן בטקסס עם ניסיון רחב בבתים פרטיים (Single Family) ובמתחמי מגורים (Multi-Family).
+                        מנהל תיק נכסים פעיל ובעל מומחיות בניהול נכסים, רכישה ותפעול בשוק האמריקאי.
+                    </div>
+                    <div class="founder-tags">
+                        <span class="founder-tag">נדל"ן טקסס</span>
+                        <span class="founder-tag">Multi-Family</span>
+                        <span class="founder-tag">ניהול נכסים</span>
+                        <span class="founder-tag">השקעות</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══ CTA ═══ -->
+    <section class="cta">
+        <h2>מוכנים להתחיל?</h2>
+        <p>הצטרפו אלינו בבניית מתחם המגורים החדשני הבא</p>
+        <a href="mailto:contact@livinghub.com" class="cta-button">צרו קשר</a>
+    </section>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer>
+        <p>LivingHub © 2026 · כל הזכויות שמורות</p>
+    </footer>
+
+    <!-- Smooth scroll -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.vision-card, .founder-card, .project-detail, .unit-card, .floor').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(24px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
